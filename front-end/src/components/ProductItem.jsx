@@ -1,13 +1,13 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CartProvider";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const ProductItem = ({ productItem }) => {
   const { cartItems, addToCart } = useContext(CartContext);
 
-  //   const filteredCart = cartItems.find(
-  //     (cartItem) => cartItem._id === productItem._id,
-  //   );
+  const filteredCart = cartItems.find(
+    (cartItem) => cartItem._id === productItem._id,
+  );
 
   const originalPrice = productItem.price.current;
   const discountPercentage = productItem.price.discount;
@@ -60,7 +60,7 @@ const ProductItem = ({ productItem }) => {
               //     price: discountedPrice,
               //   })
             }
-            // disabled={filteredCart}
+            disabled={filteredCart}
           >
             <i className="bi bi-basket-fill"></i>
           </button>

@@ -17,7 +17,19 @@ const CartProvider = ({ children }) => {
   );
 
   function addToCart(cartItem) {
-    setCartItems([...cartItems, cartItem]);
+    // setCartItems([...cartItems, cartItem]);
+    setCartItems((prevCart) => [
+      ...prevCart,
+      { ...cartItem, quantity: cartItem.quantity ? cartItem.quantity : 1 },
+    ]);
+  }
+
+  function removeFromCart(itemID) {
+    const filteredCartItems = cartItems.filter((item) => {
+      return item.id !== itemID;
+    });
+
+    setCartItems(filteredCartItems);
   }
 
   return (
@@ -25,6 +37,7 @@ const CartProvider = ({ children }) => {
       value={{
         cartItems,
         addToCart,
+        removeFromCart,
       }}
     >
       {children}

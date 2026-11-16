@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import { CartContext } from "../../context/CartProvider";
-import "./Cart.css";
-import CartCoupon from "./CartCoupon";
+import CartCoupon from "./CartCupon";
 import CartProgress from "./CartProgress";
 import CartTable from "./CartTable";
 import CartTotals from "./CartTotals";

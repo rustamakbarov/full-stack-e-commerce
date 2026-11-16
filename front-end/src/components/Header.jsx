@@ -1,8 +1,11 @@
 import React, { useContext } from "react";
 import { CartContext } from "../context/CartProvider";
+import { Link, useLocation } from "react-router-dom";
 
 function Header({ setIsSearchShow }) {
   const { cartItems } = useContext(CartContext);
+
+  const { pathname } = useLocation();
 
   return (
     <>
@@ -23,18 +26,21 @@ function Header({ setIsSearchShow }) {
                 <i className="bi bi-list"></i>
               </div>
               <div className="header-left">
-                <a href="#" className="logo">
+                <Link to={"/"} className="logo">
                   LOGO
-                </a>
+                </Link>
               </div>
               <div className="header-center" id="sidebar">
                 <nav className="navigation">
                   <ul className="menu-list">
                     <li className="menu-list-item">
-                      <a href="#" className="menu-link active">
+                      <Link
+                        to={"/"}
+                        className={`menu-link ${pathname === "/" && "active"}`}
+                      >
                         Home
                         <i className="bi bi-chevron-down"></i>
-                      </a>
+                      </Link>
                       <div className="menu-dropdown-wrapper">
                         <ul className="menu-dropdown-content">
                           <li>
@@ -69,10 +75,13 @@ function Header({ setIsSearchShow }) {
                     </li>
 
                     <li className="menu-list-item megamenu-wrapper">
-                      <a href="shop.html" className="menu-link">
+                      <Link
+                        to={"/shop"}
+                        className={`menu-link ${pathname === "/shop" && "active"}`}
+                      >
                         Shop
                         <i className="bi bi-chevron-down"></i>
-                      </a>
+                      </Link>
 
                       <div className="menu-dropdown-wrapper">
                         <div className="menu-dropdown-megamenu">
@@ -199,17 +208,21 @@ function Header({ setIsSearchShow }) {
                     </li>
 
                     <li className="menu-list-item">
-                      <a href="blog.html" className="menu-link">
-                        {" "}
-                        Blog{" "}
-                      </a>
+                      <Link
+                        to={"/blog"}
+                        className={`menu-link ${pathname === "/blog" && "active"}`}
+                      >
+                        Blog
+                      </Link>
                     </li>
 
                     <li className="menu-list-item">
-                      <a href="contact.html" className="menu-link">
-                        {" "}
-                        Contact{" "}
-                      </a>
+                      <Link
+                        to={"/contact"}
+                        className={`menu-link ${pathname === "/" && "active"}`}
+                      >
+                        Contact
+                      </Link>
                     </li>
                   </ul>
                 </nav>
@@ -217,9 +230,9 @@ function Header({ setIsSearchShow }) {
               </div>
               <div className="header-right">
                 <div className="header-right-links">
-                  <a href="login.html" className="header-account">
+                  <Link to={"/auth"} className="header-account">
                     <i className="bi bi-person"></i>
-                  </a>
+                  </Link>
 
                   <button
                     className="search-button"
@@ -233,12 +246,12 @@ function Header({ setIsSearchShow }) {
                   </a>
 
                   <div className="header-cart">
-                    <a href="cart.html" className="header-cart-link">
+                    <Link to={"/cart"} className="header-cart-link">
                       <i className="bi bi-bag"></i>
                       <span className="header-cart-count">
                         {cartItems.length}
                       </span>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
