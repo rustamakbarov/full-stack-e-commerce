@@ -10,7 +10,6 @@ function generateRandomAvatar() {
 }
 
 //Registiration a new User (Create - Register)
-
 router.post("/register", async (req, res) => {
   try {
     const { username, email, password, avatar } = req.body;
@@ -62,7 +61,7 @@ router.post("/login", async (req, res) => {
     if (!isPasswordValid) {
       return res
         .status(400)
-        .json({ error: "Email address or password is not valide." });
+        .json({ error: "Email address or password is not valide ." });
     }
 
     res.status(200).json({
